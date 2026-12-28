@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://irynachelombitko.github.io/sitemap.xml
