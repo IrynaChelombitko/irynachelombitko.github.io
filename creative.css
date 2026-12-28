@@ -1,0 +1,234 @@
+/* About opens with Iryna and the three jobs. Theater gets its own short introduction. */
+#about .bio{grid-template-columns:minmax(0,1fr) 31%;gap:5%;padding-block:clamp(1.5rem,1.85vw,2.4rem) clamp(2rem,2.6vw,3rem)}
+#about .about-label{margin-bottom:clamp(.95rem,1.38vw,1.7rem)}
+#about .bio-lead{font-size:clamp(2rem,4.1vw,5rem);letter-spacing:-.057em;text-wrap:balance}
+#about .bio-text p:not(.bio-lead){max-width:59ch;margin-top:1em;font-size:clamp(1.03rem,1.27vw,1.45rem)}
+#about .brush{width:min(100%,clamp(11rem,16vw,18rem));justify-self:center}
+#about .experience{padding-block:clamp(1.9rem,2.8vw,3.45rem) clamp(2.2rem,3.25vw,4rem);scroll-margin-top:-1.17rem}
+#about .experience .section-heading{margin-bottom:clamp(1.4rem,2.3vw,2.75rem)}
+#about .experience h2,#about .studio h2{font:595 clamp(2.4rem,4.22vw,5.25rem)/1.06 Archivo,Arial,sans-serif;letter-spacing:-.062em;text-wrap:balance}
+.experience .service-list{display:grid;grid-template-columns:1.29fr 1fr 1fr;gap:clamp(1.65rem,3.2vw,4.2rem)}
+.experience .service{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;column-gap:.5rem;row-gap:.95rem;padding:clamp(1.12rem,1.5vw,2rem) 0 0;position:relative}
+.experience .service h3{font-size:clamp(1.55rem,2.08vw,2.54rem);font-weight:590;letter-spacing:-.046em}
+.about-page .experience .service h3 small{font-size:clamp(.91rem,1.07vw,1.24rem);margin-top:.42em;white-space:nowrap}
+.experience .service p{grid-area:2/1/3/-1;margin:0;font-size:clamp(1rem,1.18vw,1.32rem);line-height:1.47;max-width:56ch}
+.experience .related{grid-area:1/2;align-self:start;margin:.27rem 0 0;font-size:clamp(.9rem,1.06vw,1.19rem);white-space:nowrap;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.studio-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:4%;align-items:center;margin-bottom:clamp(1.6rem,2.6vw,3.2rem)}
+.studio-intro p{font-size:clamp(1.03rem,1.27vw,1.44rem);line-height:1.47;max-width:59ch;color:#434340;text-wrap:pretty}
+@media(max-width:980px){
+ .experience .service-list{grid-template-columns:1fr;gap:0}
+ .experience .service{grid-template-columns:minmax(0,1fr) 2.1fr;gap:.45rem 4%;padding-block:1.25rem;grid-template-rows:auto 1fr}
+ .experience .service:last-child{padding-bottom:0}
+ .experience .service p{grid-area:1/2/3/3}
+ .experience .related{grid-area:2/1;justify-content:start;margin:0}
+ .studio-intro{grid-template-columns:1fr;gap:.9rem}
+ .studio-intro p{max-width:64ch}
+}
+@media(max-width:680px){
+ #about .bio{display:block;position:relative;padding:1.1rem 0 1.55rem}
+ #about .bio .brush{position:absolute;top:.16rem;right:0;width:clamp(3.5rem,16vw,3.75rem)}
+ #about .bio .about-label{min-height:2.55rem;margin:0 0 .78rem}
+ #about .bio-lead{font-size:clamp(1.85rem,7.85vw,2.6rem);text-wrap:pretty}
+ #about .bio-text p:not(.bio-lead),.studio-intro p{font-size:1rem;line-height:1.47}
+ #about .bio-text p:not(.bio-lead){margin-top:.78em}
+ #about .experience{padding:1.55rem 0 1.65rem}
+ #about .studio{padding-top:1.65rem}
+ #about .experience h2,#about .studio h2{font-size:clamp(1.6rem,8.1vw,2.6rem)}
+ #about .experience .section-heading{margin-bottom:1.2rem}
+ .experience .service{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:.56rem .4rem;padding-block:1rem}
+ .experience .service p{grid-area:2/1/3/-1}
+ .experience .related{grid-area:1/2;margin-top:.27rem;justify-content:end}
+ .studio-intro{gap:.83rem;margin-bottom:1.4rem}
+}
+@media(max-width:360px){
+ #about .bio-lead{font-size:1.7rem}
+ .experience .service h3{font-size:1.38rem}
+ .experience .related{font-size:.85rem}
+}
+
+/* About. The photos are the navigation, with a single destination per story. */
+.studio,.story-page{--air:clamp(1.1rem,1.85vw,2.15rem);--fine:clamp(.37rem,.6vw,.72rem);--copy:clamp(1rem,1.18vw,1.32rem)}
+.studio{border-top:1px solid var(--line);padding:clamp(2rem,3.55vw,4.5rem) 0 clamp(2.5rem,4vw,5rem);scroll-margin-top:-1.17rem}
+.story-intro h1{font:595 clamp(3rem,5.15vw,6.35rem)/1.045 Archivo,Arial,sans-serif;letter-spacing:-.066em;text-wrap:balance}
+.studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(2.4rem,3.45vw,4rem) var(--air);list-style:none;padding:0}
+.project-tile{min-width:0;scroll-margin-top:5rem}
+.tile-scenery{grid-column:1/-1;border-bottom:1px solid var(--line);padding-bottom:clamp(1.9rem,3vw,3.7rem)}
+.studio-cover{display:flex;flex-direction:column;align-items:stretch;position:relative}
+.project-tile:not(.tile-scenery) .studio-cover{height:100%}
+.studio-link::after{content:"";position:absolute;inset:0;z-index:2}
+.studio-link:focus-visible{outline:none}
+.studio-link:focus-visible::after{outline:2px solid var(--accent);outline-offset:6px}
+.studio-caption{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem 1rem;margin-top:clamp(.92rem,1.22vw,1.5rem)}
+.studio-caption h3,.row-heading h2{font:590 clamp(1.42rem,2.1vw,2.55rem)/1.12 Archivo,Arial,sans-serif;letter-spacing:-.046em;text-wrap:balance}
+.tile-scenery h3{font-size:clamp(1.72rem,2.67vw,3.26rem);letter-spacing:-.054em}
+.photo-total,.offstage a,.back-studio{display:inline-flex;align-items:center;gap:.54em;white-space:nowrap;letter-spacing:-.028em;font-size:clamp(.96rem,1.12vw,1.24rem);font-weight:580}
+.photo-total{flex:none;color:var(--accent);align-self:center}
+.photo-total svg,.offstage svg,.back-studio svg{height:1.32em;width:1.32em}
+.studio-cover p,.story-page p{margin-top:.56em;color:#434340;font-size:var(--copy);line-height:1.46;max-width:53ch;text-wrap:pretty}
+.studio-cover .privacy,.piece figcaption{display:block;margin-top:.48em;color:var(--muted);font-size:clamp(.875rem,.97vw,1.1rem);font-weight:465;line-height:1.41;text-wrap:pretty}
+.tile-scenery p{max-width:74ch}
+/* The lead photographs keep their wide format. All six two-image covers have
+   matching 4:3 windows, independent of each photograph's natural dimensions. */
+.studio-pair{order:-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:var(--fine);position:relative}
+.studio-pair>span,.piece .shot{position:relative;display:block;isolation:isolate;overflow:hidden;background:#eeeee9}
+/* An explicit grid-track width keeps WebKit from resolving the aspect ratio against an empty row. */
+.studio-pair>span{width:100%;min-width:0;aspect-ratio:4/3}
+.studio-pair img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.tile-scenery .studio-pair{grid-template-columns:1.5fr .37074fr 1.33333fr .66667fr}
+.studio-pair>.frame-castle{aspect-ratio:3/2}
+.studio-pair>.frame-gears{aspect-ratio:522/1408}
+.studio-pair>.frame-balloon{aspect-ratio:2/3}
+.frame-room img{object-position:80% center}
+.frame-mesh img{object-position:50% 43%}
+.tile-costumes .frame-bird{background:#fff}
+.tile-costumes .frame-bird img{object-fit:contain;object-position:34% 50%}
+.wing-thread{position:absolute;inset:42% auto auto 35.5%;width:13%;height:14%;color:var(--accent);pointer-events:none;z-index:1;overflow:visible}
+.offstage,.story-end{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-top:clamp(2.3rem,3.7vw,4rem);border-top:1px solid var(--line);padding-top:clamp(1rem,1.85vw,2.35rem)}
+.offstage span{color:var(--muted);font-size:var(--copy)}
+.offstage a,.back-studio{min-height:44px}
+.back-studio svg{rotate:180deg}
+.offstage a:is(:hover,:focus-visible),.back-studio:is(:hover,:focus-visible),.studio-cover:is(:hover,:focus-within) h3{color:var(--accent)}
+/* The larger pages keep the proportions of every drawing and photograph. */
+.story-page{padding-block:clamp(1.5rem,2.9vw,3.6rem) clamp(3rem,5.5vw,6.6rem)}
+.story-intro,.row-heading{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,5vw,6rem);align-items:start}
+.story-intro{margin:clamp(1.5rem,2.75vw,3.25rem) 0 clamp(2.5rem,4.25vw,5rem)}
+.story-intro h1{font-size:clamp(3rem,5.25vw,6.15rem)}
+.story-page p{margin:0}
+.story-intro p{font-size:clamp(1.05rem,1.36vw,1.55rem);max-width:48ch}
+.row-heading{margin-bottom:clamp(1.4rem,2.45vw,2.7rem)}
+.story-row:has(.row-heading){padding-top:clamp(2rem,3.25vw,3.85rem);border-top:1px solid var(--line)}
+.story-row+.story-row{margin-top:clamp(3rem,5vw,6rem)}
+.pieces{display:grid;align-items:start;gap:var(--air);grid-template-columns:repeat(2,minmax(0,1fr))}
+.piece .shot{position:relative}
+.piece .shot img{width:100%;height:auto;object-fit:contain}
+.piece figcaption{font-size:clamp(.92rem,1.05vw,1.18rem);margin-top:.65em}
+.piece .expand-sign{width:clamp(1.8rem,2.42vw,2.8rem);height:auto;aspect-ratio:1}
+.piece .expand-sign svg{width:48%}
+.composition-table{grid-template-columns:1fr 1.0327fr}
+.composition-clock{grid-template-columns:minmax(0,1.5fr) minmax(0,.37074fr)}
+/* The 3:2 photograph and 13:10 sketch share a baseline without trimming the stage. */
+.composition-sunflowers{grid-template-columns:minmax(0,15fr) minmax(0,13fr)}
+@media(max-width:619px){
+ .story-row .composition-sunflowers{grid-template-columns:minmax(0,1fr);gap:1.25rem}
+}
+.composition-panorama{grid-template-columns:minmax(0,1fr)}
+.composition-studies{grid-template-columns:1.414fr 1.37fr}
+.composition-garden{grid-template-columns:1.333333fr .75fr .666667fr}
+.composition-doll{grid-template-columns:1fr 1.125fr}
+.composition-bird{position:relative;grid-template-columns:1.05fr 1fr;background:white;padding:clamp(.8rem,2.1vw,2.5rem) 7%;align-items:center;gap:9%}
+.composition-bird .piece-bird .shot{height:clamp(19rem,34vw,36rem);background:#fff}
+.composition-bird .piece-bird .shot img{height:100%}
+.composition-bird .piece-wing{width:min(90%,21rem);justify-self:center}
+.composition-bird .piece-bird .expand-sign{background:#efefed}
+.composition-bird figcaption{text-align:center}
+.composition-bird .wing-thread{inset:43% auto auto 39%;width:19%;height:8%}
+.sheet:not(.zoomed) img[src$="wing-fabric.webp"]{max-width:min(100%,29rem);max-height:100%}
+.composition-workshop{max-width:min(100%,59rem);margin-inline:auto}
+.composition-sea,.composition-single{grid-template-columns:minmax(0,1fr)}
+.composition-sea .piece-reef,.composition-single .piece{width:min(100%,53rem);margin-inline:auto}
+.composition-single.vertical .piece{max-width:32rem}
+.composition-costumes .shot{aspect-ratio:1.25;background:#fff}
+.composition-costumes .shot img{height:100%;padding:2.5%}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .motion-on .studio-pair img,.motion-on .piece .shot img{transition:transform .72s var(--ease)}
+ .motion-on :is(.studio-caption h3,.offstage svg,.back-studio svg,.photo-total svg){transition:translate .34s var(--ease),color .3s var(--ease)}
+ .motion-on .studio-cover:is(:hover,:focus-within) .studio-pair img,.motion-on .piece .shot:is(:hover,:focus-visible) img{transform:scale(1.028)}
+ .motion-on .tile-costumes .studio-cover:is(:hover,:focus-within) .frame-bird img{transform:rotate(-1.6deg) scale(1.01)}
+ .motion-on .studio-cover:is(:hover,:focus-within) .photo-total svg,.motion-on .offstage a:hover svg{translate:4px 0}
+ .motion-on .back-studio:hover svg{translate:-4px 0}
+}
+@media(max-width:1040px){
+ .studio-caption{gap:.42rem}
+ .studio-caption h3{font-size:clamp(1.36rem,2.6vw,1.9rem)}
+ .tile-scenery .studio-caption h3{font-size:clamp(1.65rem,3.35vw,2.34rem)}
+ .studio .photo-total{gap:.33rem;font-size:.94rem}
+ .story-intro,.row-heading{grid-template-columns:1fr 1.18fr;gap:2rem}
+ .story-intro h1{font-size:clamp(2.55rem,5.75vw,3.75rem)}
+ .studio-cover p{font-size:.99rem}
+ .composition-bird .wing-thread{left:39%;width:16%}
+}
+@media(max-width:760px){
+ .studio-grid{grid-template-columns:minmax(0,1fr);gap:2rem}
+ .studio-caption h3,.tile-scenery .studio-caption h3{font-size:clamp(1.43rem,4.68vw,1.95rem)}
+ .tile-scenery{padding-bottom:0;border:0}
+ .tile-scenery .studio-pair{grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:auto auto}
+ .tile-scenery .frame-castle{grid-column:span 12;aspect-ratio:1.5}
+ .tile-scenery .frame-gears{grid-column:span 3;aspect-ratio:auto}
+ .tile-scenery .frame-panels{grid-column:span 10}
+ .tile-scenery .frame-balloon{grid-column:span 5;aspect-ratio:auto}
+ .studio-cover p{max-width:61ch}
+ .studio .photo-total{font-size:.94rem;gap:.31rem}
+ .studio-caption{margin-top:.85rem}
+ .studio-pair{gap:.5rem}
+ .studio-cover p{margin-top:.42em}
+ .studio-cover .privacy{font-size:.85rem}
+ .story-intro,.row-heading{grid-template-columns:1fr;gap:.8rem}
+ .story-intro{margin-top:1rem;margin-bottom:2rem}
+ .story-intro h1{font-size:clamp(2.5rem,8.9vw,3.5rem)}
+ .story-intro p,.story-page p{font-size:1.015rem}
+ .story-row+.story-row{margin-top:2.2rem}
+ .story-row:has(.row-heading){padding-top:1.65rem}
+ .pieces{gap:.94rem}
+ .composition-clock{column-gap:.65rem}
+ .composition-doll,.composition-wide,.composition-table,.composition-costumes,.composition-studies{grid-template-columns:1fr;gap:1.55rem}
+ .composition-garden{grid-template-columns:1.125fr 1fr;gap:1.35rem .72rem}
+ .composition-garden .piece-panels{grid-column:1/-1;grid-row:1}
+ .composition-bird{padding:1rem 3%;gap:7%}
+ .composition-bird .piece-bird .shot{height:clamp(10.2rem,49vw,18.5rem)}
+ .composition-bird .piece-wing{width:100%}
+ .composition-bird .wing-thread{left:42%;width:10.4%}
+ .piece .expand-sign{width:1.65rem;right:.55rem;bottom:.55rem}
+ .piece figcaption{font-size:.91rem}
+ .offstage span,.offstage a{font-size:.95rem}
+ .offstage a{gap:.33em}
+}
+@media(max-width:515px){
+ .studio-caption h3,.tile-scenery .studio-caption h3{font-size:clamp(1.25rem,5.72vw,1.56rem)}
+ .tile-scenery .studio-caption h3{font-size:clamp(1.23rem,5.35vw,1.56rem)}
+ .studio .photo-total{font-size:.9rem}
+ .studio-pair{gap:.4rem}
+ .offstage a,.offstage span{font-size:.9rem}
+}
+@media(max-width:368px){
+ .studio-caption h3:not(.tile-scenery h3){font-size:1.16rem}
+ .studio .photo-total{font-size:.82rem;gap:.27em}
+ .offstage span,.offstage a{font-size:.82rem}
+ .offstage{gap:.38rem}
+}
+
+
+/* Show the four scenery views on one line when space permits. */
+@media(min-width:620px) and (max-width:760px){
+ .studio-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 1.15rem}
+ .tile-scenery .studio-pair{grid-template-columns:1.5fr .37074fr 1.33333fr .66667fr}
+ .tile-scenery .studio-pair>span{grid-column:auto}
+ .tile-scenery .studio-pair>.frame-gears{aspect-ratio:522/1408}
+ .tile-scenery .studio-pair>.frame-balloon{aspect-ratio:2/3}
+ .tile-scenery{padding-bottom:2rem;border-bottom:1px solid var(--line)}
+ .studio-caption h3{font-size:clamp(1.1rem,2.68vw,1.25rem)}
+ .tile-scenery .studio-caption h3{font-size:1.52rem}
+ .studio-cover p{font-size:.95rem}
+ .studio .photo-total{font-size:.84rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .about-page .brush:hover img{transform:none}
+}
+html.motion-off.about-page .brush:hover img{transform:none}
+
+/* Keep original photos interactive while the new page appears. */
+html{view-transition-name:none}
+::view-transition{pointer-events:none}
+html:has(#experience:target,#theater:target,.project-tile:target,.offstage:target,.story-row:target){scroll-behavior:auto}
+/* A direct link must land in the same place with motion on or off. */
+.story-page:has(.story-row:target){--entry-shift:0px}
+@keyframes artwork-in{from{opacity:.56;translate:0 var(--entry-shift,.52rem)}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:no-preference){
+ html.motion-on :is(.studio,.story-page){animation:artwork-in .38s var(--ease)}
+}
+
+.composition-stone{max-width:55rem;margin-inline:auto}
+
+.composition-rocks{grid-template-columns:minmax(0,1.27445fr) minmax(0,1.33333fr)}
+@media(max-width:619px){.composition-rocks{grid-template-columns:minmax(0,1fr);gap:1.25rem}}
+
+.tone-defs{position:absolute;top:0;left:0;width:0;height:0;pointer-events:none}
